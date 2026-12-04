@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pivxel: real pixel art, drawn by Claude</title>
+  <meta name="description" content="Pivxel is a free, open-source pixel-art studio with a built-in MCP server. Claude places every pixel on a real grid while you watch it live in the editor.">
+  <meta property="og:title" content="Pivxel: real pixel art, drawn by Claude">
+  <meta property="og:description" content="A free, open-source pixel-art studio with a built-in MCP server. Grid-exact sprites, live in the editor.">
+  <meta property="og:image" content="assets/editor.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28">Pivxel</a>
+  <nav>
+    <a href="#loop">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#connect">Connect Claude</a>
+    <a class="nav-gh" href="https://github.com/Pivxel/Pivxel">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Free &amp; open source &middot; MIT</p>
+      <h1>Real pixel art,<br><span class="hl">drawn by Claude.</span></h1>
+      <p class="lede">Pivxel is a pixel-art studio with a built-in MCP server. Claude places every pixel on a real grid, checks its own work, and fixes it, live in an editor you can draw in too.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Pivxel/Pivxel/releases/latest">Download for Windows</a>
+        <a class="btn" href="https://github.com/Pivxel/Pivxel">View on GitHub</a>
+      </div>
+      <p class="fine">No API key. Uses the Claude app you already have.</p>
+    </div>
+    <div class="hero-media px-frame">
+      <video src="assets/trailer.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="sprites">
+      <img src="assets/frog-jump.gif" alt="Frog jumping, animated by Claude in Pivxel" width="128">
+      <img src="assets/koala.png" alt="Koala holding a eucalyptus leaf" width="128">
+      <img src="assets/sloth.png" alt="Sloth hanging from a branch" width="128">
+    </div>
+    <p>Drawn in Pivxel by Claude. Every pixel on the grid, a handful of colors, ready for a game.</p>
+  </section>
+
+  <section class="section split">
+    <div>
+      <h2>Not "pixel-art style".</h2>
+      <p>Image generators paint pictures that only look like pixel art. Up close the pixels are different sizes, the edges blur, there are hundreds of almost-identical colors, and nothing lines up with a grid.</p>
+      <p>Pivxel gives Claude an actual canvas instead.</p>
+    </div>
+    <ul class="checks">
+      <li><b>Exact pixels.</b> Integer grid from 1&times;1 to 512&times;512. No anti-aliasing, no smearing.</li>
+      <li><b>Small palettes.</b> A deliberate set of colors, like hand-made game art.</li>
+      <li><b>Game-ready.</b> Lossless PNG, sprite sheets, GIFs and Windows cursors at 1&times; to 8&times;.</li>
+    </ul>
+  </section>
+
+  <section class="section" id="loop">
+    <h2>Draw. Look. Fix. Repeat.</h2>
+    <p class="sub">The <code>preview</code> tool hands Claude the canvas back as an image with a grid and coordinate rulers, so it can see what it drew and correct it, the way an artist would.</p>
+    <div class="loop">
+      <figure class="px-frame">
+        <img src="assets/preview-floating.png" alt="Preview of a frog sprite with its flower floating above the hat">
+        <figcaption><span class="tag">look</span> The flower is floating 3&nbsp;px above the hat.</figcaption>
+      </figure>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <figure class="px-frame">
+        <img src="assets/preview-fixed.png" alt="Preview of the same frog with the flower moved onto the hat">
+        <figcaption><span class="tag">fix</span> Erased with <code>set_pixels</code>, redrawn with <code>draw_map</code>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <h2>A real editor, too.</h2>
+    <p class="sub">Everything Claude can do over MCP, you can do with a mouse. Draw together on the same canvas.</p>
+    <div class="grid">
+      <article class="card"><h3>36 MCP tools</h3><p>Pixels, shapes, text-map sprites, mirror, outline, color ramps, palette swaps, frames, layers, export.</p></article>
+      <article class="card"><h3>Lint</h3><p>Finds stray pixels, doubled corners in outlines and near-duplicate colors, with coordinates.</p></article>
+      <article class="card"><h3>Live bridge</h3><p>Claude attaches to your open window. Every tool call shows up on the canvas as it happens.</p></article>
+      <article class="card"><h3>Animation</h3><p>Frames, timeline playback up to 24&nbsp;fps, onion skinning, layer opacity and locks.</p></article>
+      <article class="card"><h3>Reference images</h3><p>Lock a PNG under the canvas as a guide. Claude sees it in previews, side by side or underneath.</p></article>
+      <article class="card"><h3>Export</h3><p>PNG, sprite sheets, looping GIFs with exact colors, and real <code>.cur</code> cursors with a hotspot.</p></article>
+    </div>
+    <figure class="editor px-frame">
+      <img src="assets/editor.png" alt="The Pivxel editor with a frog sprite on the canvas, palette, layers and timeline">
+    </figure>
+  </section>
+
+  <section class="section" id="connect">
+    <h2>Connect Claude</h2>
+    <p class="sub">Open Pivxel first. It starts its MCP server on <code>127.0.0.1:3847</code>. Then point Claude at it.</p>
+    <ol class="steps">
+      <li>
+        <h3>Download</h3>
+        <p>Grab <code>pivxel.exe</code> from the <a href="https://github.com/Pivxel/Pivxel/releases/latest">latest release</a>, or build it with <code>cargo build --release</code>.</p>
+      </li>
+      <li>
+        <h3>Claude Code</h3>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>claude mcp add --scope user pivxel -- C:/path/to/pivxel.exe --mcp-bridge</code></pre></div>
+      </li>
+      <li>
+        <h3>Claude Desktop</h3>
+        <p>Add this to <code>claude_desktop_config.json</code>:</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>{
+  "mcpServers": {
+    "pivxel": {
+      "command": "C:\\path\\to\\pivxel.exe",
+      "args": ["--mcp-bridge"]
+    }
+  }
+}</code></pre></div>
+      </li>
+      <li>
+        <h3>Ask for a sprite</h3>
+        <p>&ldquo;Draw a 32&times;32 frog with a lily-pad hat, 12 colors.&rdquo; Watch it appear.</p>
+      </li>
+    </ol>
+    <p class="fine">Other MCP clients can connect over HTTP at <code>http://127.0.0.1:3847/mcp</code>, or <code>/sse</code> for the older transport. Run <code>pivxel --mcp-stdio</code> for a headless server with no window.</p>
+  </section>
+
+  <section class="final">
+    <img src="assets/icon.png" alt="" width="64" height="64">
+    <h2>Make something small.</h2>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/Pivxel/Pivxel/releases/latest">Download for Windows</a>
+      <a class="btn" href="https://github.com/Pivxel/Pivxel">Star on GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pivxel is MIT licensed. Written in Rust with its own pixel-perfect UI.</p>
+  <p><a href="https://github.com/Pivxel/Pivxel">github.com/Pivxel/Pivxel</a></p>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.parentElement.querySelector('code').innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+      });
+    });
+  });
+</script>
+</body>
+</html>
