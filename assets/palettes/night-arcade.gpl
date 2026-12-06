@@ -1,0 +1,12 @@
+GIMP Palette
+Name: Night Arcade
+Columns: 4
+#
+ 11  11  26	Index 0
+ 26  26  61	Index 1
+ 58  42 122	Index 2
+  0 194 255	Index 3
+  0 255 163	Index 4
+255 230   0	Index 5
+255  61 129	Index 6
+255 255 255	Index 7

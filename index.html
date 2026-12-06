@@ -21,6 +21,7 @@
   <nav>
     <a href="#loop">How it works</a>
     <a href="#features">Features</a>
+    <a href="#palettes">Palettes</a>
     <a href="#connect">Connect Claude</a>
     <a class="nav-gh" href="https://github.com/Pivxel/Pivxel">GitHub</a>
   </nav>
@@ -49,6 +50,7 @@
       <img src="assets/frog-jump.gif" alt="Frog jumping, animated by Claude in Pivxel" width="128">
       <img src="assets/koala.png" alt="Koala holding a eucalyptus leaf" width="128">
       <img src="assets/sloth.png" alt="Sloth hanging from a branch" width="128">
+      <img src="assets/pikachu.png" alt="Pikachu fan art, 32x32, drawn by Claude in Pivxel" width="128">
     </div>
     <p>Drawn in Pivxel by Claude. Every pixel on the grid, a handful of colors, ready for a game.</p>
   </section>
@@ -94,16 +96,35 @@
     <h2>A real editor, too.</h2>
     <p class="sub">Everything Claude can do over MCP, you can do with a mouse. Draw together on the same canvas.</p>
     <div class="grid">
-      <article class="card"><h3>37 MCP tools</h3><p>Pixels, shapes, text-map sprites, mirror, outline, shading, color ramps, palette swaps, frames, layers, export.</p></article>
+      <article class="card"><h3>49 MCP tools</h3><p>Pixels, shapes, text-map sprites, mirror, outline, shading, rotate and scale, palettes, tilemaps, frames, layers, export.</p></article>
       <article class="card"><h3>Lint</h3><p>Finds stray pixels, doubled corners in outlines and near-duplicate colors, with coordinates.</p></article>
       <article class="card"><h3>Live bridge</h3><p>Claude attaches to your open window. Every tool call shows up on the canvas as it happens.</p></article>
       <article class="card"><h3>Animation</h3><p>Frames, timeline playback up to 24&nbsp;fps, onion skinning, layer opacity and locks.</p></article>
       <article class="card"><h3>Reference images</h3><p>Lock a PNG under the canvas as a guide. Claude sees it in previews, side by side or underneath.</p></article>
       <article class="card"><h3>Export</h3><p>PNG, sprite sheets, looping GIFs with exact colors, and real <code>.cur</code> cursors with a hotspot.</p></article>
+      <article class="card"><h3>Tilemaps</h3><p>Shared tilesets, auto-tiling terrains, flip and rotate, animated tiles. Exports a tileset PNG plus a Tiled <code>.tmj</code> map for Godot, Unity and MonoGame.</p></article>
+      <article class="card"><h3>Symmetry</h3><p>Mirror strokes left/right and up/down while you draw. Pencil, eraser, shade and every shape tool, with a dashed guide on the canvas.</p></article>
+      <article class="card"><h3>Rotate &amp; scale</h3><p>Turn or resize a selection by any angle. RotSprite-style rotation keeps edges crisp and never invents new colors.</p></article>
+      <article class="card"><h3>Palettes</h3><p>Load and save <code>.gpl</code>, <code>.pal</code> and <code>.hex</code> palettes, including Lospec downloads. Indexed and grayscale color modes snap every pixel.</p></article>
+      <article class="card"><h3>Shading</h3><p>A shade brush steps pixels along the palette ramp, and an MCP tool lights a whole sprite from one direction with hue-shifted shadows.</p></article>
+      <article class="card"><h3>Selections</h3><p>Marquee select, move, cut, copy, paste and nudge with the arrow keys. Drawing tools stay inside the selection.</p></article>
     </div>
     <figure class="editor px-frame">
       <img src="assets/editor.png" alt="The Pivxel editor with a frog sprite on the canvas, palette, layers and timeline">
     </figure>
+  </section>
+
+  <section class="section" id="palettes">
+    <h2>Free palettes.</h2>
+    <p class="sub">Six hand-picked palettes you can use in anything, with no credit needed. Load one in Pivxel from the palette panel (<b>Load</b>), or drop the <code>.gpl</code> into Aseprite, GIMP or Krita.</p>
+    <div class="pals">
+      <article class="pal"><div class="swatches"><i style="background:#0f2a1d" title="#0f2a1d"></i><i style="background:#1f4d2b" title="#1f4d2b"></i><i style="background:#2f7a36" title="#2f7a36"></i><i style="background:#5fa83a" title="#5fa83a"></i><i style="background:#a6d04f" title="#a6d04f"></i><i style="background:#e8f0a0" title="#e8f0a0"></i><i style="background:#1c3a4a" title="#1c3a4a"></i><i style="background:#2f6f87" title="#2f6f87"></i><i style="background:#62a8b8" title="#62a8b8"></i><i style="background:#f2d36b" title="#f2d36b"></i><i style="background:#d9822b" title="#d9822b"></i><i style="background:#7a3b2a" title="#7a3b2a"></i></div><div class="pal-meta"><h3>Frog Pond <span>12 colors</span></h3><p>Greens, pond water and a warm lily flower.</p><p class="dl"><a href="assets/palettes/frog-pond.gpl" download>.gpl</a> <a href="assets/palettes/frog-pond.hex" download>.hex</a></p></div></article>
+      <article class="pal"><div class="swatches"><i style="background:#2a1a3a" title="#2a1a3a"></i><i style="background:#5a2a6b" title="#5a2a6b"></i><i style="background:#9b3d9e" title="#9b3d9e"></i><i style="background:#e0569b" title="#e0569b"></i><i style="background:#ff8fb0" title="#ff8fb0"></i><i style="background:#ffd1dc" title="#ffd1dc"></i><i style="background:#3a6fd9" title="#3a6fd9"></i><i style="background:#6fb7ff" title="#6fb7ff"></i><i style="background:#b8f0ff" title="#b8f0ff"></i><i style="background:#ffe36b" title="#ffe36b"></i><i style="background:#ff9a4d" title="#ff9a4d"></i><i style="background:#fff6e5" title="#fff6e5"></i></div><div class="pal-meta"><h3>Candy Rain <span>12 colors</span></h3><p>Sweet pinks, blues and sugar highlights.</p><p class="dl"><a href="assets/palettes/candy-rain.gpl" download>.gpl</a> <a href="assets/palettes/candy-rain.hex" download>.hex</a></p></div></article>
+      <article class="pal"><div class="swatches"><i style="background:#120f24" title="#120f24"></i><i style="background:#2b2152" title="#2b2152"></i><i style="background:#5a3a7a" title="#5a3a7a"></i><i style="background:#a24b86" title="#a24b86"></i><i style="background:#e0667a" title="#e0667a"></i><i style="background:#f59a6b" title="#f59a6b"></i><i style="background:#fbd38a" title="#fbd38a"></i><i style="background:#fff3d1" title="#fff3d1"></i></div><div class="pal-meta"><h3>Dusk 8 <span>8 colors</span></h3><p>Eight steps from midnight purple to pale sunrise.</p><p class="dl"><a href="assets/palettes/dusk-8.gpl" download>.gpl</a> <a href="assets/palettes/dusk-8.hex" download>.hex</a></p></div></article>
+      <article class="pal"><div class="swatches"><i style="background:#14181a" title="#14181a"></i><i style="background:#2b3331" title="#2b3331"></i><i style="background:#4a5a50" title="#4a5a50"></i><i style="background:#7b8c78" title="#7b8c78"></i><i style="background:#b3bfa5" title="#b3bfa5"></i><i style="background:#e4e8d0" title="#e4e8d0"></i><i style="background:#5a4632" title="#5a4632"></i><i style="background:#8f6a43" title="#8f6a43"></i><i style="background:#c79a5e" title="#c79a5e"></i><i style="background:#e8c98a" title="#e8c98a"></i></div><div class="pal-meta"><h3>Moss and Stone <span>10 colors</span></h3><p>Earthy greens, grays and wood browns for forests and ruins.</p><p class="dl"><a href="assets/palettes/moss-and-stone.gpl" download>.gpl</a> <a href="assets/palettes/moss-and-stone.hex" download>.hex</a></p></div></article>
+      <article class="pal"><div class="swatches"><i style="background:#10261a" title="#10261a"></i><i style="background:#2f5b36" title="#2f5b36"></i><i style="background:#7fa04a" title="#7fa04a"></i><i style="background:#cfe09a" title="#cfe09a"></i></div><div class="pal-meta"><h3>Pocket Green <span>4 colors</span></h3><p>Four greens for a handheld look.</p><p class="dl"><a href="assets/palettes/pocket-green.gpl" download>.gpl</a> <a href="assets/palettes/pocket-green.hex" download>.hex</a></p></div></article>
+      <article class="pal"><div class="swatches"><i style="background:#0b0b1a" title="#0b0b1a"></i><i style="background:#1a1a3d" title="#1a1a3d"></i><i style="background:#3a2a7a" title="#3a2a7a"></i><i style="background:#00c2ff" title="#00c2ff"></i><i style="background:#00ffa3" title="#00ffa3"></i><i style="background:#ffe600" title="#ffe600"></i><i style="background:#ff3d81" title="#ff3d81"></i><i style="background:#ffffff" title="#ffffff"></i></div><div class="pal-meta"><h3>Night Arcade <span>8 colors</span></h3><p>Neon cyan, mint, yellow and pink on deep navy.</p><p class="dl"><a href="assets/palettes/night-arcade.gpl" download>.gpl</a> <a href="assets/palettes/night-arcade.hex" download>.hex</a></p></div></article>
+    </div>
   </section>
 
   <section class="section" id="connect">

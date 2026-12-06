@@ -200,3 +200,16 @@ body { overflow-x: hidden; }
   .sprites img { width: 96px; }
   .btn { width: 100%; text-align: center; }
 }
+
+/* Free palettes */
+.pals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pal { background: var(--panel); border-top: 4px solid var(--navy); }
+.pal:hover { border-top-color: var(--yellow); }
+.swatches { display: flex; height: 56px; }
+.swatches i { flex: 1; min-width: 0; }
+.pal-meta { padding: 16px 22px 18px; }
+.pal-meta h3 { margin: 0 0 4px; }
+.pal-meta h3 span { color: var(--dim); font: 400 0.8rem var(--mono); margin-left: 6px; }
+.pal-meta p { margin: 0; color: var(--dim); font-size: 0.94rem; }
+.pal-meta .dl { margin-top: 10px; display: flex; gap: 14px; font-family: var(--mono); }
+@media (max-width: 700px) { .pals { grid-template-columns: minmax(0, 1fr); } }
