@@ -96,18 +96,20 @@
     <h2>A real editor, too.</h2>
     <p class="sub">Everything Claude can do over MCP, you can do with a mouse. Draw together on the same canvas.</p>
     <div class="grid">
-      <article class="card"><h3>49 MCP tools</h3><p>Pixels, shapes, text-map sprites, mirror, outline, shading, rotate and scale, palettes, tilemaps, frames, layers, export.</p></article>
+      <article class="card"><h3>52 MCP tools</h3><p>Pixels, shapes, text-map sprites, mirror, outline, shading, rotate and scale, palettes, tilemaps, frames, animation tags, layers, export.</p></article>
       <article class="card"><h3>Lint</h3><p>Finds stray pixels, doubled corners in outlines and near-duplicate colors, with coordinates.</p></article>
       <article class="card"><h3>Live bridge</h3><p>Claude attaches to your open window. Every tool call shows up on the canvas as it happens.</p></article>
-      <article class="card"><h3>Animation</h3><p>Frames, timeline playback up to 24&nbsp;fps, onion skinning, layer opacity and locks.</p></article>
+      <article class="card"><h3>Animation</h3><p>Frames, timeline playback up to 24&nbsp;fps, onion skinning, layer opacity and locks. Tag frame ranges like <code>idle</code> and <code>walk</code>, play them forward, reverse or ping-pong, and hold single frames longer.</p></article>
       <article class="card"><h3>Reference images</h3><p>Lock a PNG under the canvas as a guide. Claude sees it in previews, side by side or underneath.</p></article>
-      <article class="card"><h3>Export</h3><p>PNG, sprite sheets, looping GIFs with exact colors, and real <code>.cur</code> cursors with a hotspot.</p></article>
+      <article class="card"><h3>Export</h3><p>PNG, sprite sheets, looping GIFs with exact colors and per-frame timing, and real <code>.cur</code> cursors with a hotspot. Export one tag at a time, with a sheet <code>.json</code> most engines already read.</p></article>
       <article class="card"><h3>Tilemaps</h3><p>Shared tilesets, auto-tiling terrains, flip and rotate, animated tiles. Exports a tileset PNG plus a Tiled <code>.tmj</code> map for Godot, Unity and MonoGame.</p></article>
       <article class="card"><h3>Symmetry</h3><p>Mirror strokes left/right and up/down while you draw. Pencil, eraser, shade and every shape tool, with a dashed guide on the canvas.</p></article>
       <article class="card"><h3>Rotate &amp; scale</h3><p>Turn or resize a selection by any angle. RotSprite-style rotation keeps edges crisp and never invents new colors.</p></article>
       <article class="card"><h3>Palettes</h3><p>Load and save <code>.gpl</code>, <code>.pal</code> and <code>.hex</code> palettes, including Lospec downloads. Indexed and grayscale color modes snap every pixel.</p></article>
       <article class="card"><h3>Shading</h3><p>A shade brush steps pixels along the palette ramp, and an MCP tool lights a whole sprite from one direction with hue-shifted shadows.</p></article>
       <article class="card"><h3>Selections</h3><p>Marquee select, move, cut, copy, paste and nudge with the arrow keys. Drawing tools stay inside the selection.</p></article>
+      <article class="card"><h3>Aseprite import</h3><p>Open <code>.aseprite</code> and <code>.ase</code> files. Layers, frames, timings, tags and the palette come with them.</p></article>
+      <article class="card"><h3>Command line</h3><p><code>pivxel-cli</code> exports, previews and edits sprites with no window: in build scripts, or for Claude when the app is closed.</p></article>
     </div>
     <figure class="editor px-frame">
       <img src="assets/editor.png" alt="The Pivxel editor with a frog sprite on the canvas, palette, layers and timeline">
