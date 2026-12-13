@@ -3,187 +3,686 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pivxel: real pixel art, drawn by Claude</title>
-  <meta name="description" content="Pivxel is a free, open-source pixel-art studio with a built-in MCP server. Claude places every pixel on a real grid while you watch it live in the editor.">
-  <meta property="og:title" content="Pivxel: real pixel art, drawn by Claude">
-  <meta property="og:description" content="A free, open-source pixel-art studio with a built-in MCP server. Grid-exact sprites, live in the editor.">
+  <title>Pivxel — Animated Sprite Editor &amp; Pixel Art Studio for Claude</title>
+  <meta name="description" content="Pivxel is a free, open-source pixel-art studio and animated sprite editor with a built-in MCP server, 2.5D sprite stacking, tilemaps, Lua mods, and Aseprite import.">
+  <meta property="og:title" content="Pivxel — Pixel Art Studio &amp; Sprite Editor for Claude">
+  <meta property="og:description" content="Free, open-source pixel-art studio with a built-in MCP server. Grid-exact sprites, 2.5D sprite stacking, tilemaps, and animation — live in the editor.">
   <meta property="og:image" content="assets/editor.png">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<div class="announce">
+  <span class="pill">v0.6.0</span>
+  <span>New: <strong>2.5D Sprite Stacking</strong>, <strong>Pixel Art Snapper</strong>, and compact <strong>.pvx</strong> binary saves.</span>
+  <a href="https://github.com/Pivxel/Pivxel/releases/latest">Release notes &rarr;</a>
+</div>
+
 <header class="nav">
-  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28">Pivxel</a>
-  <nav>
-    <a href="#loop">How it works</a>
-    <a href="#features">Features</a>
-    <a href="#palettes">Palettes</a>
-    <a href="#connect">Connect Claude</a>
-    <a class="nav-gh" href="https://github.com/Pivxel/Pivxel">GitHub</a>
-  </nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="Pivxel" width="28" height="28">
+      <span>Pivxel</span>
+      <span class="ver">0.6</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#showcase">Showcase</a>
+      <a href="#loop">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#palettes">Palettes</a>
+      <a href="#connect">Connect Claude</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-gh" href="https://github.com/Pivxel/Pivxel">GitHub</a>
+      <a class="btn btn-sm btn-primary" href="https://github.com/Pivxel/Pivxel/releases/latest">Download</a>
+    </div>
+  </div>
 </header>
 
 <main id="top">
 
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Free &amp; open source &middot; MIT</p>
-      <h1>Real pixel art,<br><span class="hl">drawn by Claude.</span></h1>
-      <p class="lede">Pivxel is a pixel-art studio with a built-in MCP server. Claude places every pixel on a real grid, checks its own work, and fixes it, live in an editor you can draw in too.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/Pivxel/Pivxel/releases/latest"><img class="btn-ico" src="assets/windows.png" alt="" width="19" height="19">Download for Windows</a>
-        <a class="btn" href="https://github.com/Pivxel/Pivxel">View on GitHub</a>
+  <!-- HERO (Aseprite-inspired centered studio showcase) -->
+  <section class="hero-band">
+    <div class="container hero">
+      <div class="hero-header">
+        <p class="eyebrow">FREE &amp; OPEN SOURCE &middot; RUST + WGPU &middot; MIT LICENSE</p>
+        <h1>Animated sprite editor &amp;<br><span class="hl">pixel art studio for Claude.</span></h1>
+        <p class="lede">
+          Draw grid-exact pixel art, animations, tilemaps, and 2.5D sprite stacks yourself — or let Claude paint live on the same canvas over MCP.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/Pivxel/Pivxel/releases/latest">
+            <img class="btn-ico" src="assets/windows.png" alt="" width="18" height="18">
+            Download for Windows
+          </a>
+          <a class="btn btn-lg" href="https://github.com/Pivxel/Pivxel">Source on GitHub</a>
+        </div>
+        <p class="fine">100% free &middot; No API key needed &middot; Uses the Claude app you already have &middot; Builds on Windows, macOS &amp; Linux</p>
       </div>
-      <p class="fine">No API key. Uses the Claude app you already have.</p>
-    </div>
-    <div class="hero-media px-frame">
-      <video src="assets/trailer.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+
+      <!-- Windowed studio frame with media tabs -->
+      <div class="window hero-window">
+        <div class="win-bar">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="win-title" id="hero-win-title">pivxel.exe &mdash; live trailer</div>
+          <div class="win-tabs" role="tablist" aria-label="Preview mode">
+            <button class="win-tab is-active" type="button" role="tab" aria-selected="true" data-media="trailer" data-title="pivxel.exe — live trailer">Trailer</button>
+            <button class="win-tab" type="button" role="tab" aria-selected="false" data-media="editor" data-title="pivxel.exe — frog.pvx (32x40)">Editor</button>
+            <button class="win-tab" type="button" role="tab" aria-selected="false" data-media="short" data-title="pivxel.exe — frog_firefly.pvx (80 frames)">10s Short</button>
+          </div>
+        </div>
+        <div class="win-body">
+          <div class="media-pane is-active" data-pane="trailer">
+            <video src="assets/trailer.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+          </div>
+          <div class="media-pane" data-pane="editor">
+            <img src="assets/editor.png" alt="The Pivxel editor with a frog sprite on the canvas, palette, layers and timeline">
+          </div>
+          <div class="media-pane" data-pane="short">
+            <video src="assets/frog-firefly.mp4" poster="assets/frog-firefly-poster.jpg" muted loop playsinline controls preload="metadata"></video>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="strip">
-    <div class="sprites">
-      <img src="assets/frog-jump.gif" alt="Frog jumping, animated by Claude in Pivxel" width="128">
-      <img src="assets/koala.png" alt="Koala holding a eucalyptus leaf" width="128">
-      <img src="assets/sloth.png" alt="Sloth hanging from a branch" width="128">
-      <img src="assets/pikachu.png" alt="Pikachu fan art, 32x32, drawn by Claude in Pivxel" width="128">
+  <!-- SPRITE SHOWCASE STRIP -->
+  <section class="showcase-band" id="showcase">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">MADE IN PIVXEL</p>
+        <h2>Real pixel art, not &ldquo;pixel-art style&rdquo;.</h2>
+        <p class="sub center">Every sprite below was drawn pixel-by-pixel on an integer grid by Claude in Pivxel — crisp edges, limited palettes, game-ready exports.</p>
+      </div>
+
+      <div class="sprite-grid">
+        <figure class="sprite-card">
+          <div class="checker"><img src="assets/frog-jump.gif" alt="Frog jumping, animated by Claude in Pivxel"></div>
+          <figcaption>
+            <strong>Frog Jump</strong>
+            <span>32&times;40 &middot; 6 frames GIF</span>
+          </figcaption>
+        </figure>
+        <figure class="sprite-card">
+          <div class="checker"><img src="assets/koala.png" alt="Koala holding a eucalyptus leaf"></div>
+          <figcaption>
+            <strong>Koala</strong>
+            <span>Hand-placed pixels</span>
+          </figcaption>
+        </figure>
+        <figure class="sprite-card">
+          <div class="checker"><img src="assets/sloth.png" alt="Sloth hanging from a branch"></div>
+          <figcaption>
+            <strong>Sloth</strong>
+            <span>Limited palette</span>
+          </figcaption>
+        </figure>
+        <figure class="sprite-card">
+          <div class="checker"><img src="assets/pikachu.png" alt="Pikachu fan art drawn in Pivxel"></div>
+          <figcaption>
+            <strong>Pikachu</strong>
+            <span>32&times;32 &middot; <a href="assets/pikachu.pivxel" download>.pivxel</a></span>
+          </figcaption>
+        </figure>
+        <figure class="sprite-card">
+          <div class="checker"><img src="assets/Polar.png" alt="Polar bear sprite drawn in Pivxel"></div>
+          <figcaption>
+            <strong>Polar</strong>
+            <span>Editable &middot; <a href="assets/Polar.pivxel" download>.pivxel</a></span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
-    <p>Drawn in Pivxel by Claude. Every pixel on the grid, a handful of colors, ready for a game.</p>
   </section>
 
-  <section class="section split">
-    <div>
-      <h2>Not "pixel-art style".</h2>
-      <p>Image generators paint pictures that only look like pixel art. Up close the pixels are different sizes, the edges blur, there are hundreds of almost-identical colors, and nothing lines up with a grid.</p>
-      <p>Pivxel gives Claude an actual canvas instead.</p>
+  <!-- WHAT'S NEW IN 0.6.0 -->
+  <section class="section">
+    <div class="container">
+      <div class="new-banner window">
+        <div class="win-bar">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="win-title">what&rsquo;s new in v0.6.0</div>
+          <span class="win-badge">LATEST</span>
+        </div>
+        <div class="new-grid">
+          <div class="new-item">
+            <span class="tag tag-y">2.5D</span>
+            <h3>Sprite Stacking</h3>
+            <p>Treat layers as Z-slices with a live rotatable 2.5D turntable preview, depth shading, RotSprite rotation, and turntable GIF/sheet export.</p>
+          </div>
+          <div class="new-item">
+            <span class="tag tag-g">SNAP</span>
+            <h3>Pixel Art Snapper</h3>
+            <p>Turn blurry AI-generated &ldquo;pixel-art style&rdquo; PNGs into crisp, grid-exact sprites with clean 2&ndash;64 color palettes.</p>
+          </div>
+          <div class="new-item">
+            <span class="tag tag-o">.PVX</span>
+            <h3>Binary Save Format</h3>
+            <p>Save compact zlib-compressed <code>.pvx</code> projects (tiny &amp; fast) alongside human-readable <code>.pivxel</code> JSON files.</p>
+          </div>
+          <div class="new-item">
+            <span class="tag tag-b">LUA</span>
+            <h3>Sandboxed Lua Mods</h3>
+            <p>Extend the Mods menu with Luau scripts that automate custom brushes, generators, and sprite workflows in one undo step.</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <ul class="checks">
-      <li><b>Exact pixels.</b> Integer grid from 1&times;1 to 512&times;512. No anti-aliasing, no smearing.</li>
-      <li><b>Small palettes.</b> A deliberate set of colors, like hand-made game art.</li>
-      <li><b>Game-ready.</b> Lossless PNG, sprite sheets, GIFs and Windows cursors at 1&times; to 8&times;.</li>
-    </ul>
   </section>
 
+  <!-- WHY PIVXEL / REAL CANVAS -->
+  <section class="section">
+    <div class="container split">
+      <div class="split-copy">
+        <p class="eyebrow">WHY A REAL CANVAS</p>
+        <h2>Image generators smear.<br><span class="hl">Pivxel places pixels.</span></h2>
+        <p>Diffusion models paint pictures that only <em>resemble</em> pixel art. Zoom in and you get mixed pixel sizes, muddy anti-aliasing, hundreds of near-duplicate colors, and broken grids you can&rsquo;t drop into a game.</p>
+        <p>Pivxel gives both you and Claude a real integer canvas — so every asset comes out crisp, editable, and engine-ready.</p>
+      </div>
+      <ul class="checks">
+        <li><b>Exact integer grid.</b> 1&times;1 up to 512&times;512 with nearest-neighbor rendering, pixel grid overlay, and zero smearing.</li>
+        <li><b>Deliberate palettes.</b> Indexed, grayscale, and RGBA modes with Lospec <code>.gpl</code>, <code>.pal</code>, and <code>.hex</code> support.</li>
+        <li><b>Engine-ready exports.</b> Lossless PNG, Aseprite-JSON sprite sheets, looping GIFs, Tiled <code>.tmj</code> maps, and Windows <code>.cur</code> cursors.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DRAW. LOOK. FIX. REPEAT. -->
   <section class="section" id="loop">
-    <h2>Draw. Look. Fix. Repeat.</h2>
-    <p class="sub">The <code>preview</code> tool hands Claude the canvas back as an image with a grid and coordinate rulers, so it can see what it drew and correct it, the way an artist would.</p>
-    <div class="loop">
-      <figure class="px-frame">
-        <img src="assets/preview-floating.png" alt="Preview of a frog sprite with its flower floating above the hat">
-        <figcaption><span class="tag">look</span> The flower is floating 3&nbsp;px above the hat.</figcaption>
-      </figure>
-      <div class="arrow" aria-hidden="true">&rarr;</div>
-      <figure class="px-frame">
-        <img src="assets/preview-fixed.png" alt="Preview of the same frog with the flower moved onto the hat">
-        <figcaption><span class="tag">fix</span> Erased with <code>set_pixels</code>, redrawn with <code>draw_map</code>.</figcaption>
-      </figure>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">VISUAL FEEDBACK LOOP</p>
+        <h2>Draw. Look. Fix. Repeat.</h2>
+        <p class="sub">The <code>preview</code> MCP tool sends the canvas back to Claude scaled up with a pixel grid, coordinate rulers, onion skinning, or 2.5D stack turnarounds — so it sees mistakes and fixes them like an artist.</p>
+      </div>
+
+      <div class="loop">
+        <figure class="window loop-card">
+          <div class="win-bar">
+            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="win-title">preview() &mdash; before</div>
+            <span class="tag tag-o">LOOK</span>
+          </div>
+          <div class="loop-img">
+            <img src="assets/preview-floating.png" alt="Preview of a frog sprite with its flower floating above the hat">
+          </div>
+          <figcaption>Claude spots the flower floating 3&nbsp;px above the lily-pad hat using the coordinate rulers.</figcaption>
+        </figure>
+
+        <div class="loop-arrow" aria-hidden="true">&rarr;</div>
+
+        <figure class="window loop-card">
+          <div class="win-bar">
+            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="win-title">preview() &mdash; after</div>
+            <span class="tag tag-g">FIX</span>
+          </div>
+          <div class="loop-img">
+            <img src="assets/preview-fixed.png" alt="Preview of the same frog with the flower moved onto the hat">
+          </div>
+          <figcaption>Erased with <code>set_pixels</code> and redrawn cleanly onto the hat with <code>draw_map</code>.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
+  <!-- 10-SECOND ANIMATED SHORT -->
   <section class="section" id="short">
-    <h2>A 10-second short.</h2>
-    <p class="sub">Not just sprites. Claude drew and animated this whole scene in Pivxel over MCP: a 128&times;72 canvas, three layers, 80 frames at 8&nbsp;fps, exported as a GIF and then scaled up to 1080p.</p>
-    <figure class="short px-frame">
-      <video src="assets/frog-firefly.mp4" poster="assets/frog-firefly-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
-    </figure>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FULL ANIMATIONS</p>
+        <h2>Not just static sprites &mdash; a 10-second short.</h2>
+        <p class="sub">Claude drew and animated this entire scene in Pivxel over MCP: a 128&times;72 canvas, 3 layers, 80 frames at 8&nbsp;fps, exported as an exact-palette GIF and scaled up to 1080p.</p>
+      </div>
+      <div class="window short-window">
+        <div class="win-bar">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="win-title">frog_firefly.pvx &mdash; 128&times;72 &middot; 3 layers &middot; 80 frames @ 8fps</div>
+        </div>
+        <div class="win-body">
+          <video src="assets/frog-firefly.mp4" poster="assets/frog-firefly-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <!-- FULL FEATURE MATRIX (Aseprite-style filterable cards) -->
   <section class="section" id="features">
-    <h2>A real editor, too.</h2>
-    <p class="sub">Everything Claude can do over MCP, you can do with a mouse. Draw together on the same canvas.</p>
-    <div class="grid">
-      <article class="card"><h3>52 MCP tools</h3><p>Pixels, shapes, text-map sprites, mirror, outline, shading, rotate and scale, palettes, tilemaps, frames, animation tags, layers, export.</p></article>
-      <article class="card"><h3>Lint</h3><p>Finds stray pixels, doubled corners in outlines and near-duplicate colors, with coordinates.</p></article>
-      <article class="card"><h3>Live bridge</h3><p>Claude attaches to your open window. Every tool call shows up on the canvas as it happens.</p></article>
-      <article class="card"><h3>Animation</h3><p>Frames, timeline playback up to 24&nbsp;fps, onion skinning, layer opacity and locks. Tag frame ranges like <code>idle</code> and <code>walk</code>, play them forward, reverse or ping-pong, and hold single frames longer.</p></article>
-      <article class="card"><h3>Reference images</h3><p>Lock a PNG under the canvas as a guide. Claude sees it in previews, side by side or underneath.</p></article>
-      <article class="card"><h3>Export</h3><p>PNG, sprite sheets, looping GIFs with exact colors and per-frame timing, and real <code>.cur</code> cursors with a hotspot. Export one tag at a time, with a sheet <code>.json</code> most engines already read.</p></article>
-      <article class="card"><h3>Tilemaps</h3><p>Shared tilesets, auto-tiling terrains, flip and rotate, animated tiles. Exports a tileset PNG plus a Tiled <code>.tmj</code> map for Godot, Unity and MonoGame.</p></article>
-      <article class="card"><h3>Symmetry</h3><p>Mirror strokes left/right and up/down while you draw. Pencil, eraser, shade and every shape tool, with a dashed guide on the canvas.</p></article>
-      <article class="card"><h3>Rotate &amp; scale</h3><p>Turn or resize a selection by any angle. RotSprite-style rotation keeps edges crisp and never invents new colors.</p></article>
-      <article class="card"><h3>Palettes</h3><p>Load and save <code>.gpl</code>, <code>.pal</code> and <code>.hex</code> palettes, including Lospec downloads. Indexed and grayscale color modes snap every pixel.</p></article>
-      <article class="card"><h3>Shading</h3><p>A shade brush steps pixels along the palette ramp, and an MCP tool lights a whole sprite from one direction with hue-shifted shadows.</p></article>
-      <article class="card"><h3>Selections</h3><p>Marquee select, move, cut, copy, paste and nudge with the arrow keys. Drawing tools stay inside the selection.</p></article>
-      <article class="card"><h3>Aseprite import</h3><p>Open <code>.aseprite</code> and <code>.ase</code> files. Layers, frames, timings, tags and the palette come with them.</p></article>
-      <article class="card"><h3>Command line</h3><p><code>pivxel-cli</code> exports, previews and edits sprites with no window: in build scripts, or for Claude when the app is closed.</p></article>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">BUILT FOR HUMANS &amp; AI</p>
+        <h2>Everything you expect from a real pixel editor.</h2>
+        <p class="sub">Every tool Claude uses over MCP is right at your fingertips with mouse and keyboard shortcuts. Paint together on the same canvas.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter features">
+        <button class="filter-btn is-active" type="button" data-filter="all">All Features</button>
+        <button class="filter-btn" type="button" data-filter="ai">AI &amp; MCP</button>
+        <button class="filter-btn" type="button" data-filter="draw">Drawing &amp; 2.5D</button>
+        <button class="filter-btn" type="button" data-filter="anim">Animation</button>
+        <button class="filter-btn" type="button" data-filter="export">Export &amp; Formats</button>
+      </div>
+
+      <div class="feature-grid">
+        <article class="card" data-cat="ai">
+          <span class="cat-badge">AI &amp; MCP</span>
+          <h3>55+ MCP Tools</h3>
+          <p>Pixels, shapes, text-map sprites, mirror, outline, directional shading, selections, tilemaps, 2.5D stack export, animation tags, layers, and undo/redo.</p>
+        </article>
+        <article class="card" data-cat="ai">
+          <span class="cat-badge">AI &amp; MCP</span>
+          <h3>Live Window Bridge</h3>
+          <p>Claude attaches straight to your open Pivxel window via <code>--mcp-bridge</code> or HTTP. Watch every stroke appear in real time.</p>
+        </article>
+        <article class="card" data-cat="ai">
+          <span class="cat-badge">AI &amp; MCP</span>
+          <h3>Pixel Art Lint</h3>
+          <p>Automatically flags orphan pixels, doubled corners in outlines, and near-duplicate palette colors with exact coordinates.</p>
+        </article>
+        <article class="card" data-cat="draw">
+          <span class="cat-badge">2.5D</span>
+          <h3>2.5D Sprite Stacking</h3>
+          <p>Layers act as Z-slices in a live rotatable turntable preview with auto-spin, Z-step thickness, depth shading, and RotSprite rotation.</p>
+        </article>
+        <article class="card" data-cat="draw">
+          <span class="cat-badge">DRAWING</span>
+          <h3>Tools &amp; Symmetry</h3>
+          <p>Pencil, eraser, eyedropper, bucket, line, rect, ellipse, shade brush, ordered-dither gradients, and live X/Y symmetry axes.</p>
+        </article>
+        <article class="card" data-cat="draw">
+          <span class="cat-badge">DRAWING</span>
+          <h3>Shaped Selections &amp; RotSprite</h3>
+          <p>Marquee, Magic Wand, and Lasso with add/subtract. Free rotation uses RotSprite (Scale2x) so edges stay razor crisp.</p>
+        </article>
+        <article class="card" data-cat="draw">
+          <span class="cat-badge">DRAWING</span>
+          <h3>Tilemaps &amp; Auto-Tiling</h3>
+          <p>Shared tilesets, 16-tile terrains, flip/rotate tiles, animated tiles, and Tiled Mode (3&times;3 wrap) for seamless textures.</p>
+        </article>
+        <article class="card" data-cat="draw">
+          <span class="cat-badge">DRAWING</span>
+          <h3>Layer Blend Modes</h3>
+          <p>14 W3C blend modes (Multiply, Screen, Overlay, Soft/Hard Light, Dodge/Burn, etc.), per-layer opacity, locks, merge, duplicate, and reorder.</p>
+        </article>
+        <article class="card" data-cat="draw">
+          <span class="cat-badge">DRAWING</span>
+          <h3>Pixel Art Snapper</h3>
+          <p>Downsample &ldquo;pixel-art style&rdquo; images onto an exact pixel grid and remap them to a crisp 2&ndash;64 color palette.</p>
+        </article>
+        <article class="card" data-cat="anim">
+          <span class="cat-badge">ANIMATION</span>
+          <h3>Timeline &amp; Onion Skin</h3>
+          <p>Multi-frame timeline up to 24&nbsp;fps, per-frame hold durations, colorblind-friendly onion skinning, and reverse frames.</p>
+        </article>
+        <article class="card" data-cat="anim">
+          <span class="cat-badge">ANIMATION</span>
+          <h3>Animation Tags</h3>
+          <p>Group frame ranges like <code>idle</code> and <code>walk</code> with forward, reverse, or ping-pong playback — export sheets and GIFs per tag.</p>
+        </article>
+        <article class="card" data-cat="anim">
+          <span class="cat-badge">ANIMATION</span>
+          <h3>Reference Images</h3>
+          <p>Lock a semi-transparent PNG guide underneath your canvas. Claude can inspect it underneath or side by side in previews.</p>
+        </article>
+        <article class="card" data-cat="export">
+          <span class="cat-badge">EXPORT</span>
+          <h3>Game-Ready Exports</h3>
+          <p>Lossless PNG, sprite sheets + Aseprite JSON, exact-color looping GIFs, 2.5D turntables, Tiled <code>.tmj</code> maps, and Windows <code>.cur</code> cursors.</p>
+        </article>
+        <article class="card" data-cat="export">
+          <span class="cat-badge">FORMATS</span>
+          <h3>Aseprite, .pvx &amp; .pivxel</h3>
+          <p>Open <code>.aseprite</code> / <code>.ase</code> files directly. Save as compact binary <code>.pvx</code> or readable JSON <code>.pivxel</code>, plus <code>.gpl</code>/<code>.pal</code>/<code>.hex</code> palettes.</p>
+        </article>
+        <article class="card" data-cat="export">
+          <span class="cat-badge">AUTOMATION</span>
+          <h3>CLI &amp; Lua Mods</h3>
+          <p>Use headless <code>pivxel-cli</code> in build scripts, and write sandboxed Luau mods to add custom commands straight to the Mods menu.</p>
+        </article>
+      </div>
     </div>
-    <figure class="editor px-frame">
-      <img src="assets/editor.png" alt="The Pivxel editor with a frog sprite on the canvas, palette, layers and timeline">
-    </figure>
   </section>
 
-  <section class="section" id="palettes">
-    <h2>Free palettes.</h2>
-    <p class="sub">Six hand-picked palettes you can use in anything, with no credit needed. Load one in Pivxel from the palette panel (<b>Load</b>), or drop the <code>.gpl</code> into Aseprite, GIMP or Krita.</p>
-    <div class="pals">
-      <article class="pal"><div class="swatches"><i style="background:#0f2a1d" title="#0f2a1d"></i><i style="background:#1f4d2b" title="#1f4d2b"></i><i style="background:#2f7a36" title="#2f7a36"></i><i style="background:#5fa83a" title="#5fa83a"></i><i style="background:#a6d04f" title="#a6d04f"></i><i style="background:#e8f0a0" title="#e8f0a0"></i><i style="background:#1c3a4a" title="#1c3a4a"></i><i style="background:#2f6f87" title="#2f6f87"></i><i style="background:#62a8b8" title="#62a8b8"></i><i style="background:#f2d36b" title="#f2d36b"></i><i style="background:#d9822b" title="#d9822b"></i><i style="background:#7a3b2a" title="#7a3b2a"></i></div><div class="pal-meta"><h3>Frog Pond <span>12 colors</span></h3><p>Greens, pond water and a warm lily flower.</p><p class="dl"><a href="assets/palettes/frog-pond.gpl" download>.gpl</a> <a href="assets/palettes/frog-pond.hex" download>.hex</a></p></div></article>
-      <article class="pal"><div class="swatches"><i style="background:#2a1a3a" title="#2a1a3a"></i><i style="background:#5a2a6b" title="#5a2a6b"></i><i style="background:#9b3d9e" title="#9b3d9e"></i><i style="background:#e0569b" title="#e0569b"></i><i style="background:#ff8fb0" title="#ff8fb0"></i><i style="background:#ffd1dc" title="#ffd1dc"></i><i style="background:#3a6fd9" title="#3a6fd9"></i><i style="background:#6fb7ff" title="#6fb7ff"></i><i style="background:#b8f0ff" title="#b8f0ff"></i><i style="background:#ffe36b" title="#ffe36b"></i><i style="background:#ff9a4d" title="#ff9a4d"></i><i style="background:#fff6e5" title="#fff6e5"></i></div><div class="pal-meta"><h3>Candy Rain <span>12 colors</span></h3><p>Sweet pinks, blues and sugar highlights.</p><p class="dl"><a href="assets/palettes/candy-rain.gpl" download>.gpl</a> <a href="assets/palettes/candy-rain.hex" download>.hex</a></p></div></article>
-      <article class="pal"><div class="swatches"><i style="background:#120f24" title="#120f24"></i><i style="background:#2b2152" title="#2b2152"></i><i style="background:#5a3a7a" title="#5a3a7a"></i><i style="background:#a24b86" title="#a24b86"></i><i style="background:#e0667a" title="#e0667a"></i><i style="background:#f59a6b" title="#f59a6b"></i><i style="background:#fbd38a" title="#fbd38a"></i><i style="background:#fff3d1" title="#fff3d1"></i></div><div class="pal-meta"><h3>Dusk 8 <span>8 colors</span></h3><p>Eight steps from midnight purple to pale sunrise.</p><p class="dl"><a href="assets/palettes/dusk-8.gpl" download>.gpl</a> <a href="assets/palettes/dusk-8.hex" download>.hex</a></p></div></article>
-      <article class="pal"><div class="swatches"><i style="background:#14181a" title="#14181a"></i><i style="background:#2b3331" title="#2b3331"></i><i style="background:#4a5a50" title="#4a5a50"></i><i style="background:#7b8c78" title="#7b8c78"></i><i style="background:#b3bfa5" title="#b3bfa5"></i><i style="background:#e4e8d0" title="#e4e8d0"></i><i style="background:#5a4632" title="#5a4632"></i><i style="background:#8f6a43" title="#8f6a43"></i><i style="background:#c79a5e" title="#c79a5e"></i><i style="background:#e8c98a" title="#e8c98a"></i></div><div class="pal-meta"><h3>Moss and Stone <span>10 colors</span></h3><p>Earthy greens, grays and wood browns for forests and ruins.</p><p class="dl"><a href="assets/palettes/moss-and-stone.gpl" download>.gpl</a> <a href="assets/palettes/moss-and-stone.hex" download>.hex</a></p></div></article>
-      <article class="pal"><div class="swatches"><i style="background:#10261a" title="#10261a"></i><i style="background:#2f5b36" title="#2f5b36"></i><i style="background:#7fa04a" title="#7fa04a"></i><i style="background:#cfe09a" title="#cfe09a"></i></div><div class="pal-meta"><h3>Pocket Green <span>4 colors</span></h3><p>Four greens for a handheld look.</p><p class="dl"><a href="assets/palettes/pocket-green.gpl" download>.gpl</a> <a href="assets/palettes/pocket-green.hex" download>.hex</a></p></div></article>
-      <article class="pal"><div class="swatches"><i style="background:#0b0b1a" title="#0b0b1a"></i><i style="background:#1a1a3d" title="#1a1a3d"></i><i style="background:#3a2a7a" title="#3a2a7a"></i><i style="background:#00c2ff" title="#00c2ff"></i><i style="background:#00ffa3" title="#00ffa3"></i><i style="background:#ffe600" title="#ffe600"></i><i style="background:#ff3d81" title="#ff3d81"></i><i style="background:#ffffff" title="#ffffff"></i></div><div class="pal-meta"><h3>Night Arcade <span>8 colors</span></h3><p>Neon cyan, mint, yellow and pink on deep navy.</p><p class="dl"><a href="assets/palettes/night-arcade.gpl" download>.gpl</a> <a href="assets/palettes/night-arcade.hex" download>.hex</a></p></div></article>
+  <!-- FREE PALETTES -->
+  <section class="section palettes-band" id="palettes">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FREE RESOURCES</p>
+        <h2>Hand-picked palettes.</h2>
+        <p class="sub">Click any swatch to copy its hex code, or download <code>.gpl</code> / <code>.hex</code> to load straight into Pivxel, Aseprite, GIMP, or Krita. Free for any project, no credit needed.</p>
+      </div>
+
+      <div class="pals">
+        <article class="pal">
+          <div class="swatches">
+            <button type="button" style="background:#0f2a1d" data-hex="#0f2a1d" title="Copy #0f2a1d"></button>
+            <button type="button" style="background:#1f4d2b" data-hex="#1f4d2b" title="Copy #1f4d2b"></button>
+            <button type="button" style="background:#2f7a36" data-hex="#2f7a36" title="Copy #2f7a36"></button>
+            <button type="button" style="background:#5fa83a" data-hex="#5fa83a" title="Copy #5fa83a"></button>
+            <button type="button" style="background:#a6d04f" data-hex="#a6d04f" title="Copy #a6d04f"></button>
+            <button type="button" style="background:#e8f0a0" data-hex="#e8f0a0" title="Copy #e8f0a0"></button>
+            <button type="button" style="background:#1c3a4a" data-hex="#1c3a4a" title="Copy #1c3a4a"></button>
+            <button type="button" style="background:#2f6f87" data-hex="#2f6f87" title="Copy #2f6f87"></button>
+            <button type="button" style="background:#62a8b8" data-hex="#62a8b8" title="Copy #62a8b8"></button>
+            <button type="button" style="background:#f2d36b" data-hex="#f2d36b" title="Copy #f2d36b"></button>
+            <button type="button" style="background:#d9822b" data-hex="#d9822b" title="Copy #d9822b"></button>
+            <button type="button" style="background:#7a3b2a" data-hex="#7a3b2a" title="Copy #7a3b2a"></button>
+          </div>
+          <div class="pal-meta">
+            <div>
+              <h3>Frog Pond <span>12 colors</span></h3>
+              <p>Greens, pond water and a warm lily flower.</p>
+            </div>
+            <div class="dl">
+              <a href="assets/palettes/frog-pond.gpl" download>.gpl</a>
+              <a href="assets/palettes/frog-pond.hex" download>.hex</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pal">
+          <div class="swatches">
+            <button type="button" style="background:#2a1a3a" data-hex="#2a1a3a" title="Copy #2a1a3a"></button>
+            <button type="button" style="background:#5a2a6b" data-hex="#5a2a6b" title="Copy #5a2a6b"></button>
+            <button type="button" style="background:#9b3d9e" data-hex="#9b3d9e" title="Copy #9b3d9e"></button>
+            <button type="button" style="background:#e0569b" data-hex="#e0569b" title="Copy #e0569b"></button>
+            <button type="button" style="background:#ff8fb0" data-hex="#ff8fb0" title="Copy #ff8fb0"></button>
+            <button type="button" style="background:#ffd1dc" data-hex="#ffd1dc" title="Copy #ffd1dc"></button>
+            <button type="button" style="background:#3a6fd9" data-hex="#3a6fd9" title="Copy #3a6fd9"></button>
+            <button type="button" style="background:#6fb7ff" data-hex="#6fb7ff" title="Copy #6fb7ff"></button>
+            <button type="button" style="background:#b8f0ff" data-hex="#b8f0ff" title="Copy #b8f0ff"></button>
+            <button type="button" style="background:#ffe36b" data-hex="#ffe36b" title="Copy #ffe36b"></button>
+            <button type="button" style="background:#ff9a4d" data-hex="#ff9a4d" title="Copy #ff9a4d"></button>
+            <button type="button" style="background:#fff6e5" data-hex="#fff6e5" title="Copy #fff6e5"></button>
+          </div>
+          <div class="pal-meta">
+            <div>
+              <h3>Candy Rain <span>12 colors</span></h3>
+              <p>Sweet pinks, blues and sugar highlights.</p>
+            </div>
+            <div class="dl">
+              <a href="assets/palettes/candy-rain.gpl" download>.gpl</a>
+              <a href="assets/palettes/candy-rain.hex" download>.hex</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pal">
+          <div class="swatches">
+            <button type="button" style="background:#120f24" data-hex="#120f24" title="Copy #120f24"></button>
+            <button type="button" style="background:#2b2152" data-hex="#2b2152" title="Copy #2b2152"></button>
+            <button type="button" style="background:#5a3a7a" data-hex="#5a3a7a" title="Copy #5a3a7a"></button>
+            <button type="button" style="background:#a24b86" data-hex="#a24b86" title="Copy #a24b86"></button>
+            <button type="button" style="background:#e0667a" data-hex="#e0667a" title="Copy #e0667a"></button>
+            <button type="button" style="background:#f59a6b" data-hex="#f59a6b" title="Copy #f59a6b"></button>
+            <button type="button" style="background:#fbd38a" data-hex="#fbd38a" title="Copy #fbd38a"></button>
+            <button type="button" style="background:#fff3d1" data-hex="#fff3d1" title="Copy #fff3d1"></button>
+          </div>
+          <div class="pal-meta">
+            <div>
+              <h3>Dusk 8 <span>8 colors</span></h3>
+              <p>Eight steps from midnight purple to pale sunrise.</p>
+            </div>
+            <div class="dl">
+              <a href="assets/palettes/dusk-8.gpl" download>.gpl</a>
+              <a href="assets/palettes/dusk-8.hex" download>.hex</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pal">
+          <div class="swatches">
+            <button type="button" style="background:#14181a" data-hex="#14181a" title="Copy #14181a"></button>
+            <button type="button" style="background:#2b3331" data-hex="#2b3331" title="Copy #2b3331"></button>
+            <button type="button" style="background:#4a5a50" data-hex="#4a5a50" title="Copy #4a5a50"></button>
+            <button type="button" style="background:#7b8c78" data-hex="#7b8c78" title="Copy #7b8c78"></button>
+            <button type="button" style="background:#b3bfa5" data-hex="#b3bfa5" title="Copy #b3bfa5"></button>
+            <button type="button" style="background:#e4e8d0" data-hex="#e4e8d0" title="Copy #e4e8d0"></button>
+            <button type="button" style="background:#5a4632" data-hex="#5a4632" title="Copy #5a4632"></button>
+            <button type="button" style="background:#8f6a43" data-hex="#8f6a43" title="Copy #8f6a43"></button>
+            <button type="button" style="background:#c79a5e" data-hex="#c79a5e" title="Copy #c79a5e"></button>
+            <button type="button" style="background:#e8c98a" data-hex="#e8c98a" title="Copy #e8c98a"></button>
+          </div>
+          <div class="pal-meta">
+            <div>
+              <h3>Moss and Stone <span>10 colors</span></h3>
+              <p>Earthy greens, grays and wood browns for forests and ruins.</p>
+            </div>
+            <div class="dl">
+              <a href="assets/palettes/moss-and-stone.gpl" download>.gpl</a>
+              <a href="assets/palettes/moss-and-stone.hex" download>.hex</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pal">
+          <div class="swatches">
+            <button type="button" style="background:#10261a" data-hex="#10261a" title="Copy #10261a"></button>
+            <button type="button" style="background:#2f5b36" data-hex="#2f5b36" title="Copy #2f5b36"></button>
+            <button type="button" style="background:#7fa04a" data-hex="#7fa04a" title="Copy #7fa04a"></button>
+            <button type="button" style="background:#cfe09a" data-hex="#cfe09a" title="Copy #cfe09a"></button>
+          </div>
+          <div class="pal-meta">
+            <div>
+              <h3>Pocket Green <span>4 colors</span></h3>
+              <p>Four classic greens for a handheld look.</p>
+            </div>
+            <div class="dl">
+              <a href="assets/palettes/pocket-green.gpl" download>.gpl</a>
+              <a href="assets/palettes/pocket-green.hex" download>.hex</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pal">
+          <div class="swatches">
+            <button type="button" style="background:#0b0b1a" data-hex="#0b0b1a" title="Copy #0b0b1a"></button>
+            <button type="button" style="background:#1a1a3d" data-hex="#1a1a3d" title="Copy #1a1a3d"></button>
+            <button type="button" style="background:#3a2a7a" data-hex="#3a2a7a" title="Copy #3a2a7a"></button>
+            <button type="button" style="background:#00c2ff" data-hex="#00c2ff" title="Copy #00c2ff"></button>
+            <button type="button" style="background:#00ffa3" data-hex="#00ffa3" title="Copy #00ffa3"></button>
+            <button type="button" style="background:#ffe600" data-hex="#ffe600" title="Copy #ffe600"></button>
+            <button type="button" style="background:#ff3d81" data-hex="#ff3d81" title="Copy #ff3d81"></button>
+            <button type="button" style="background:#ffffff" data-hex="#ffffff" title="Copy #ffffff"></button>
+          </div>
+          <div class="pal-meta">
+            <div>
+              <h3>Night Arcade <span>8 colors</span></h3>
+              <p>Neon cyan, mint, yellow and pink on deep navy.</p>
+            </div>
+            <div class="dl">
+              <a href="assets/palettes/night-arcade.gpl" download>.gpl</a>
+              <a href="assets/palettes/night-arcade.hex" download>.hex</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
+  <!-- CONNECT CLAUDE (Windowed tabbed quickstart) -->
   <section class="section" id="connect">
-    <h2>Connect Claude</h2>
-    <p class="sub">Open Pivxel first. It starts its MCP server on <code>127.0.0.1:3847</code>. Then point Claude at it.</p>
-    <ol class="steps">
-      <li>
-        <h3>Download</h3>
-        <p>Grab <code>pivxel.exe</code> from the <a href="https://github.com/Pivxel/Pivxel/releases/latest">latest release</a>, or build it with <code>cargo build --release</code>.</p>
-      </li>
-      <li>
-        <h3>Claude Code</h3>
-        <div class="code"><button class="copy" type="button">Copy</button><pre><code>claude mcp add --scope user pivxel -- C:/path/to/pivxel.exe --mcp-bridge</code></pre></div>
-      </li>
-      <li>
-        <h3>Claude Desktop</h3>
-        <p>Add this to <code>claude_desktop_config.json</code>:</p>
-        <div class="code"><button class="copy" type="button">Copy</button><pre><code>{
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">60-SECOND SETUP</p>
+        <h2>Connect Claude to Pivxel.</h2>
+        <p class="sub">Launch Pivxel first — it starts its local MCP server on <code>127.0.0.1:3847</code>. Then point Claude at it.</p>
+      </div>
+
+      <div class="window connect-window">
+        <div class="win-bar">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="win-title">mcp setup</div>
+          <div class="win-tabs" role="tablist" aria-label="Client setup">
+            <button class="win-tab is-active" type="button" role="tab" aria-selected="true" data-setup="code">Claude Code</button>
+            <button class="win-tab" type="button" role="tab" aria-selected="false" data-setup="desktop">Claude Desktop</button>
+            <button class="win-tab" type="button" role="tab" aria-selected="false" data-setup="http">HTTP &amp; CLI</button>
+          </div>
+        </div>
+        <div class="connect-body">
+          <div class="setup-pane is-active" data-setup-pane="code">
+            <p class="setup-note">1. Download <code>pivxel.exe</code> from the <a href="https://github.com/Pivxel/Pivxel/releases/latest">latest release</a> (or build with <code>cargo build --release</code>).<br>2. Register the live bridge with Claude Code:</p>
+            <div class="code">
+              <button class="copy" type="button">Copy</button>
+              <pre><code>claude mcp add --scope user pivxel -- C:/path/to/pivxel.exe --mcp-bridge</code></pre>
+            </div>
+            <p class="prompt-ex"><span>Try asking:</span> &ldquo;Draw a 32&times;32 frog with a lily-pad hat, 12 colors, and animate a 6-frame jump.&rdquo;</p>
+          </div>
+
+          <div class="setup-pane" data-setup-pane="desktop">
+            <p class="setup-note">Add this entry to your <code>claude_desktop_config.json</code> and restart Claude Desktop:</p>
+            <div class="code">
+              <button class="copy" type="button">Copy</button>
+              <pre><code>{
   "mcpServers": {
     "pivxel": {
       "command": "C:\\path\\to\\pivxel.exe",
       "args": ["--mcp-bridge"]
     }
   }
-}</code></pre></div>
-      </li>
-      <li>
-        <h3>Ask for a sprite</h3>
-        <p>&ldquo;Draw a 32&times;32 frog with a lily-pad hat, 12 colors.&rdquo; Watch it appear.</p>
-      </li>
-    </ol>
-    <p class="fine">Other MCP clients can connect over HTTP at <code>http://127.0.0.1:3847/mcp</code>, or <code>/sse</code> for the older transport. Run <code>pivxel --mcp-stdio</code> for a headless server with no window.</p>
+}</code></pre>
+            </div>
+            <p class="prompt-ex"><span>Try asking:</span> &ldquo;Build a 2.5D stacked pixel car across 8 layers, check it with preview stack_angles, and export a spinning GIF.&rdquo;</p>
+          </div>
+
+          <div class="setup-pane" data-setup-pane="http">
+            <p class="setup-note">Any MCP client can connect directly over Streamable HTTP or legacy SSE, or run Pivxel headless:</p>
+            <div class="code">
+              <button class="copy" type="button">Copy</button>
+              <pre><code># Streamable HTTP (while Pivxel GUI is open)
+http://127.0.0.1:3847/mcp
+
+# Headless stdio MCP server (no GUI window)
+pivxel --mcp-stdio
+
+# Export a 2.5D turntable GIF from the command line
+pivxel-cli export car.pvx --stack-gif car_spin.gif --angles 24 --scale 4</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="final">
-    <img src="assets/icon.png" alt="" width="64" height="64">
-    <h2>Make something small.</h2>
-    <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/Pivxel/Pivxel/releases/latest"><img class="btn-ico" src="assets/windows.png" alt="" width="19" height="19">Download for Windows</a>
-      <a class="btn" href="https://github.com/Pivxel/Pivxel">Star on GitHub</a>
+  <!-- FINAL DOWNLOAD CTA -->
+  <section class="final-band">
+    <div class="container final">
+      <img src="assets/icon.png" alt="Pivxel" width="64" height="64">
+      <h2>Make something small.</h2>
+      <p class="sub center">Free, open source, written in Rust with its own pixel-perfect UI.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="https://github.com/Pivxel/Pivxel/releases/latest">
+          <img class="btn-ico" src="assets/windows.png" alt="" width="18" height="18">
+          Download Pivxel 0.6.0
+        </a>
+        <a class="btn btn-lg" href="https://github.com/Pivxel/Pivxel">Star on GitHub</a>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <p>Pivxel is MIT licensed. Written in Rust with its own pixel-perfect UI.</p>
-  <p><a href="https://github.com/Pivxel/Pivxel">github.com/Pivxel/Pivxel</a></p>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/icon.png" alt="" width="24" height="24">
+      <span><strong>Pivxel</strong> &middot; MIT License &middot; Written in Rust</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/Pivxel/Pivxel">GitHub</a>
+      <a href="https://github.com/Pivxel/Pivxel/releases/latest">Releases</a>
+      <a href="https://github.com/Pivxel/Pivxel/issues">Issues</a>
+      <a href="#palettes">Free Palettes</a>
+    </div>
+  </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
+  // Toast helper
+  var toastTimer;
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-shown'); }, 1500);
+  }
+
+  // Copy buttons
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
       var text = b.parentElement.querySelector('code').innerText;
       navigator.clipboard.writeText(text).then(function () {
-        b.textContent = 'Copied';
+        b.textContent = 'Copied!';
+        showToast('Copied to clipboard');
         setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+      });
+    });
+  });
+
+  // Palette swatch click-to-copy
+  document.querySelectorAll('.swatches button[data-hex]').forEach(function (sw) {
+    sw.addEventListener('click', function () {
+      var hex = sw.getAttribute('data-hex');
+      navigator.clipboard.writeText(hex).then(function () {
+        showToast('Copied ' + hex);
+      });
+    });
+  });
+
+  // Hero media tabs
+  var winTitle = document.getElementById('hero-win-title');
+  document.querySelectorAll('.win-tab[data-media]').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-media');
+      document.querySelectorAll('.win-tab[data-media]').forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.media-pane').forEach(function (p) {
+        var on = p.getAttribute('data-pane') === target;
+        p.classList.toggle('is-active', on);
+        var vid = p.querySelector('video');
+        if (vid) {
+          if (on) { vid.play().catch(function () {}); } else { vid.pause(); }
+        }
+      });
+      if (winTitle) winTitle.textContent = tab.getAttribute('data-title') || 'pivxel.exe';
+    });
+  });
+
+  // Connect Claude tabs
+  document.querySelectorAll('.win-tab[data-setup]').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-setup');
+      document.querySelectorAll('.win-tab[data-setup]').forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.setup-pane').forEach(function (p) {
+        p.classList.toggle('is-active', p.getAttribute('data-setup-pane') === target);
+      });
+    });
+  });
+
+  // Feature category filter
+  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.filter-btn').forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+      document.querySelectorAll('.feature-grid .card').forEach(function (card) {
+        var show = filter === 'all' || card.getAttribute('data-cat') === filter;
+        card.style.display = show ? '' : 'none';
       });
     });
   });
