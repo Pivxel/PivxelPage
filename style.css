@@ -276,6 +276,7 @@ h3 { font-size: 1rem; color: var(--yellow); }
   background: #0d0c14;
 }
 .media-pane img { image-rendering: auto; }
+.media-pane-pixel img { image-rendering: pixelated; padding: 18px; }
 
 /* Showcase strip */
 .showcase-band {
@@ -289,9 +290,10 @@ h3 { font-size: 1rem; color: var(--yellow); }
 
 .sprite-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
 }
+.sprite-card-hl { border-color: var(--yellow); }
 .sprite-card {
   margin: 0;
   background: var(--panel);

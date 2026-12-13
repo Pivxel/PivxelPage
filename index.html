@@ -71,6 +71,7 @@
           <div class="win-title" id="hero-win-title">pivxel.exe &mdash; live trailer</div>
           <div class="win-tabs" role="tablist" aria-label="Preview mode">
             <button class="win-tab is-active" type="button" role="tab" aria-selected="true" data-media="trailer" data-title="pivxel.exe — live trailer">Trailer</button>
+            <button class="win-tab" type="button" role="tab" aria-selected="false" data-media="stack" data-title="pivxel.exe — cottage_25d.pvx (18 Z-slices, 1.5 KB)">2.5D Stack</button>
             <button class="win-tab" type="button" role="tab" aria-selected="false" data-media="editor" data-title="pivxel.exe — frog.pvx (32x40)">Editor</button>
             <button class="win-tab" type="button" role="tab" aria-selected="false" data-media="short" data-title="pivxel.exe — frog_firefly.pvx (80 frames)">10s Short</button>
           </div>
@@ -78,6 +79,9 @@
         <div class="win-body">
           <div class="media-pane is-active" data-pane="trailer">
             <video src="assets/trailer.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+          </div>
+          <div class="media-pane media-pane-pixel" data-pane="stack">
+            <img src="assets/cottage-25d.gif" alt="Spinning 2.5D pixel cottage built across 18 Z-slices in Pivxel">
           </div>
           <div class="media-pane" data-pane="editor">
             <img src="assets/editor.png" alt="The Pivxel editor with a frog sprite on the canvas, palette, layers and timeline">
@@ -100,6 +104,13 @@
       </div>
 
       <div class="sprite-grid">
+        <figure class="sprite-card sprite-card-hl">
+          <div class="checker"><img src="assets/cottage-25d.gif" alt="2.5D spinning pixel cottage, 18 Z-slices, built in Pivxel"></div>
+          <figcaption>
+            <strong>2.5D Cottage</strong>
+            <span>18 Z-slices &middot; <a href="assets/cottage-25d.pvx" download>.pvx (1.5 KB)</a></span>
+          </figcaption>
+        </figure>
         <figure class="sprite-card">
           <div class="checker"><img src="assets/frog-jump.gif" alt="Frog jumping, animated by Claude in Pivxel"></div>
           <figcaption>
