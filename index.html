@@ -17,8 +17,8 @@
 <body>
 
 <div class="announce">
-  <span class="pill">v0.6.0</span>
-  <span>New: <strong>2.5D Sprite Stacking</strong>, <strong>Pixel Art Snapper</strong>, and compact <strong>.pvx</strong> binary saves.</span>
+  <span class="pill">v0.7.0</span>
+  <span>New: <strong>Timeline Audio &amp; Waveforms</strong>, <strong>Live Mini-Preview</strong>, <strong>Custom Hotkeys</strong>, and <strong>MCP Auth</strong>.</span>
   <a href="https://github.com/Pivxel/Pivxel/releases/latest">Release notes &rarr;</a>
 </div>
 
@@ -27,7 +27,7 @@
     <a class="brand" href="#top">
       <img src="assets/icon.png" alt="Pivxel" width="28" height="28">
       <span>Pivxel</span>
-      <span class="ver">0.6</span>
+      <span class="ver">0.7</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#showcase">Showcase</a>
@@ -156,29 +156,29 @@
       <div class="new-banner window">
         <div class="win-bar">
           <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="win-title">what&rsquo;s new in v0.6.0</div>
+          <div class="win-title">what&rsquo;s new in v0.7.0</div>
           <span class="win-badge">LATEST</span>
         </div>
         <div class="new-grid">
+          <div class="new-item">
+            <span class="tag tag-g">AUDIO</span>
+            <h3>Timeline Audio</h3>
+            <p>Load WAV/MP3/OGG/FLAC into the timeline with a live pixel waveform, synced playback, and one-click Fit Frames to Audio.</p>
+          </div>
           <div class="new-item">
             <span class="tag tag-y">2.5D</span>
             <h3>Sprite Stacking</h3>
             <p>Treat layers as Z-slices with a live rotatable 2.5D turntable preview, depth shading, RotSprite rotation, and turntable GIF/sheet export.</p>
           </div>
           <div class="new-item">
-            <span class="tag tag-g">SNAP</span>
-            <h3>Pixel Art Snapper</h3>
-            <p>Turn blurry AI-generated &ldquo;pixel-art style&rdquo; PNGs into crisp, grid-exact sprites with clean 2&ndash;64 color palettes.</p>
+            <span class="tag tag-o">TOOLS</span>
+            <h3>Mini-Preview &amp; FX</h3>
+            <p>Actual-size 1&times;&ndash;4&times; live animation preview, custom tool hotkeys, plus GUI Outline, Auto-Shade, and Bayer Palette Remap.</p>
           </div>
           <div class="new-item">
-            <span class="tag tag-o">.PVX</span>
-            <h3>Binary Save Format</h3>
-            <p>Save compact zlib-compressed <code>.pvx</code> projects (tiny &amp; fast) alongside human-readable <code>.pivxel</code> JSON files.</p>
-          </div>
-          <div class="new-item">
-            <span class="tag tag-b">LUA</span>
-            <h3>Sandboxed Lua Mods</h3>
-            <p>Extend the Mods menu with Luau scripts that automate custom brushes, generators, and sprite workflows in one undo step.</p>
+            <span class="tag tag-b">.PVX</span>
+            <h3>Binary &amp; Secure MCP</h3>
+            <p>Compact zlib-compressed <code>.pvx</code> saves alongside JSON <code>.pivxel</code>, plus hardened local MCP Bearer auth &amp; CSRF protection.</p>
           </div>
         </div>
       </div>
@@ -588,7 +588,7 @@ pivxel-cli export car.pvx --stack-gif car_spin.gif --angles 24 --scale 4</code><
       <div class="cta">
         <a class="btn btn-primary btn-lg" href="https://github.com/Pivxel/Pivxel/releases/latest">
           <img class="btn-ico" src="assets/windows.png" alt="" width="18" height="18">
-          Download Pivxel 0.6.0
+          Download Pivxel 0.7.0
         </a>
         <a class="btn btn-lg" href="https://github.com/Pivxel/Pivxel">Star on GitHub</a>
       </div>
