@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pivxel — Animated Sprite Editor &amp; Pixel Art Studio for Claude</title>
-  <meta name="description" content="Pivxel 0.8 is a free, open-source pixel-art studio and animated sprite editor with editable bitmap text, a built-in MCP server, 2.5D sprite stacking, tilemaps, Lua mods, and Aseprite import.">
+  <meta name="description" content="Pivxel 0.9 is a free, open-source pixel-art studio and animated sprite editor with layer groups, linked cels, undo history, spray tool, a built-in MCP server, 2.5D sprite stacking, tilemaps, Lua mods, and Aseprite import.">
   <meta property="og:title" content="Pivxel — Pixel Art Studio &amp; Sprite Editor for Claude">
   <meta property="og:description" content="Free, open-source pixel-art studio with editable bitmap text and a built-in MCP server. Grid-exact sprites, 2.5D sprite stacking, tilemaps, and animation — live in the editor.">
   <meta property="og:image" content="assets/editor.png">
@@ -17,7 +17,7 @@
 <body>
 
 <div class="announce">
-  <span class="pill">v0.8.0</span>
+  <span class="pill">v0.9.0</span>
   <span>New: <strong>Live Pixel Text</strong>, <strong>Compact Fonts</strong>, and <strong>Editable Text MCP Tools</strong>.</span>
   <a href="https://github.com/Pivxel/Pivxel/releases/latest">Release notes &rarr;</a>
 </div>
@@ -27,7 +27,7 @@
     <a class="brand" href="#top">
       <img src="assets/icon.png" alt="Pivxel" width="28" height="28">
       <span>Pivxel</span>
-      <span class="ver">0.8</span>
+      <span class="ver">0.9</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#showcase">Showcase</a>
@@ -157,35 +157,35 @@
     </div>
   </section>
 
-  <!-- WHAT'S NEW IN 0.8.0 -->
+  <!-- WHAT'S NEW IN 0.9.0 -->
   <section class="section">
     <div class="container">
       <div class="new-banner window">
         <div class="win-bar">
           <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="win-title">what&rsquo;s new in v0.8.0</div>
+          <div class="win-title">what&rsquo;s new in v0.9.0</div>
           <span class="win-badge">LATEST</span>
         </div>
         <div class="new-grid">
           <div class="new-item">
-            <span class="tag tag-g">TEXT</span>
-            <h3>Live Pixel Text</h3>
-            <p>Type bitmap text directly on the canvas, move it, edit it again, and keep it editable in your project. Choose standard or compact glyphs and scale from 0.1&times; to 8&times;.</p>
+            <span class="tag tag-g">TOOLS</span>
+            <h3>Spray &amp; Ellipse Select</h3>
+            <p>Hold <code>Shift+B</code> to scatter dots with adjustable radius and density, or drag <code>Shift+M</code> for elliptical selections (<code>Shift</code> for a circle).</p>
           </div>
           <div class="new-item">
             <span class="tag tag-y">LAYERS</span>
-            <h3>Layer Opacity Control</h3>
-            <p>Set layer opacity consistently across animation frames. Claude can inspect opacity and change it with the undoable <code>set_layer_opacity</code> MCP tool.</p>
+            <h3>Groups &amp; Linked Cels</h3>
+            <p>Organize layers into collapsible folders that hide together, and link a layer across frames so editing one cel updates them all.</p>
           </div>
           <div class="new-item">
-            <span class="tag tag-o">MCP</span>
-            <h3>Editable Text for Claude</h3>
-            <p>The new <code>set_text</code> tool creates and updates text layers, including font, color, position, and size, while preserving editable text in the project.</p>
+            <span class="tag tag-o">HISTORY</span>
+            <h3>Undo History &amp; Color Adjust</h3>
+            <p>Browse named edits in <code>View &gt; Undo History</code> and click to jump anywhere. Tweak hue, saturation, lightness, brightness, contrast, and invert across layers or frames.</p>
           </div>
           <div class="new-item">
-            <span class="tag tag-b">PIXELS</span>
-            <h3>Compact 3&times;5 Font</h3>
-            <p>A smaller bitmap font helps fit labels into tight pixel-art layouts. Text stays crisp on the canvas and can be repositioned and edited later.</p>
+            <span class="tag tag-b">EXPORT</span>
+            <h3>Slices, Normal Maps &amp; More</h3>
+            <p>Named slices with 9-slice and pivot data, normal map PNG export, five new blend modes, drag-to-reorder timeline frames, and deeper Aseprite import.</p>
           </div>
         </div>
       </div>
@@ -274,7 +274,7 @@
       <div class="section-head">
         <p class="eyebrow">BUILT FOR HUMANS &amp; AI</p>
         <h2>Everything you expect from a real pixel editor.</h2>
-        <p class="sub">All 64 tools Claude uses over MCP are right at your fingertips with mouse and keyboard shortcuts. Paint, type, inspect, and export together on the same canvas.</p>
+        <p class="sub">All 76 tools Claude uses over MCP are right at your fingertips with mouse and keyboard shortcuts. Paint, type, inspect, and export together on the same canvas.</p>
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="Filter features">
@@ -288,7 +288,7 @@
       <div class="feature-grid">
         <article class="card" data-cat="ai">
           <span class="cat-badge">AI &amp; MCP</span>
-          <h3>64 MCP Tools</h3>
+          <h3>76 MCP Tools</h3>
           <p>Pixels, shapes, editable bitmap text, mirror, outline, directional shading, selections, tilemaps, 2.5D stack export, animation tags, layer opacity, and undo/redo.</p>
         </article>
         <article class="card" data-cat="ai">
@@ -600,7 +600,7 @@ pivxel-cli export car.pvx --stack-gif car_spin.gif --angles 24 --scale 4</code><
       <div class="cta">
         <a class="btn btn-primary btn-lg" href="https://github.com/Pivxel/Pivxel/releases/latest">
           <img class="btn-ico" src="assets/windows.png" alt="" width="18" height="18">
-          Download Pivxel 0.8.0
+          Download Pivxel 0.9.0
         </a>
         <a class="btn btn-lg" href="https://github.com/Pivxel/Pivxel">Star on GitHub</a>
       </div>
