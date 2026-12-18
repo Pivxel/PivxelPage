@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pivxel — Animated Sprite Editor &amp; Pixel Art Studio for Claude</title>
-  <meta name="description" content="Pivxel is a free, open-source pixel-art studio and animated sprite editor with a built-in MCP server, 2.5D sprite stacking, tilemaps, Lua mods, and Aseprite import.">
+  <meta name="description" content="Pivxel 0.8 is a free, open-source pixel-art studio and animated sprite editor with editable bitmap text, a built-in MCP server, 2.5D sprite stacking, tilemaps, Lua mods, and Aseprite import.">
   <meta property="og:title" content="Pivxel — Pixel Art Studio &amp; Sprite Editor for Claude">
-  <meta property="og:description" content="Free, open-source pixel-art studio with a built-in MCP server. Grid-exact sprites, 2.5D sprite stacking, tilemaps, and animation — live in the editor.">
+  <meta property="og:description" content="Free, open-source pixel-art studio with editable bitmap text and a built-in MCP server. Grid-exact sprites, 2.5D sprite stacking, tilemaps, and animation — live in the editor.">
   <meta property="og:image" content="assets/editor.png">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,7 +274,7 @@
       <div class="section-head">
         <p class="eyebrow">BUILT FOR HUMANS &amp; AI</p>
         <h2>Everything you expect from a real pixel editor.</h2>
-        <p class="sub">Every tool Claude uses over MCP is right at your fingertips with mouse and keyboard shortcuts. Paint together on the same canvas.</p>
+        <p class="sub">All 64 tools Claude uses over MCP are right at your fingertips with mouse and keyboard shortcuts. Paint, type, inspect, and export together on the same canvas.</p>
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="Filter features">
@@ -288,8 +288,8 @@
       <div class="feature-grid">
         <article class="card" data-cat="ai">
           <span class="cat-badge">AI &amp; MCP</span>
-          <h3>55+ MCP Tools</h3>
-          <p>Pixels, shapes, text-map sprites, mirror, outline, directional shading, selections, tilemaps, 2.5D stack export, animation tags, layers, and undo/redo.</p>
+          <h3>64 MCP Tools</h3>
+          <p>Pixels, shapes, editable bitmap text, mirror, outline, directional shading, selections, tilemaps, 2.5D stack export, animation tags, layer opacity, and undo/redo.</p>
         </article>
         <article class="card" data-cat="ai">
           <span class="cat-badge">AI &amp; MCP</span>
@@ -300,6 +300,11 @@
           <span class="cat-badge">AI &amp; MCP</span>
           <h3>Pixel Art Lint</h3>
           <p>Automatically flags orphan pixels, doubled corners in outlines, and near-duplicate palette colors with exact coordinates.</p>
+        </article>
+        <article class="card" data-cat="ai">
+          <span class="cat-badge">AI &amp; MCP</span>
+          <h3>Editable Bitmap Text</h3>
+          <p><code>set_text</code> creates and updates text layers with position, color, standard 5&times;7 or compact 3&times;5 glyphs, and 0.1&times;&ndash;8&times; scale. <code>set_layer_opacity</code> keeps layer fades consistent across frames.</p>
         </article>
         <article class="card" data-cat="draw">
           <span class="cat-badge">2.5D</span>
@@ -548,7 +553,7 @@
               <button class="copy" type="button">Copy</button>
               <pre><code>claude mcp add --scope user pivxel -- C:/path/to/pivxel.exe --mcp-bridge</code></pre>
             </div>
-            <p class="prompt-ex"><span>Try asking:</span> &ldquo;Draw a 32&times;32 frog with a lily-pad hat, 12 colors, and animate a 6-frame jump.&rdquo;</p>
+            <p class="prompt-ex"><span>Try asking:</span> &ldquo;Draw a 32&times;32 frog with a lily-pad hat, add editable pixel text reading JUMP, and animate a 6-frame jump.&rdquo;</p>
           </div>
 
           <div class="setup-pane" data-setup-pane="desktop">
